@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="date" content="2026-12-02">
+  <meta name="description" content="Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.">
+  <meta name="author" content="Phanindra Srungavarapu">
+  <meta name="tags" content="models, local-llms, architecture, comparison">
+  <link rel="canonical" href="https://thoughts.phanindra.in/posts/2026-12-02-two-models-one-broken-project.html">
+  <meta property="og:title" content="Is Local Enough? Two Models, One Broken Project">
+  <meta property="og:description" content="Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thoughts.phanindra.in/posts/2026-12-02-two-models-one-broken-project.html">
+  <meta property="og:site_name" content="Thoughts">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Is Local Enough? Two Models, One Broken Project">
+  <meta name="twitter:description" content="Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.">
+  <title>Is Local Enough? Two Models, One Broken Project | Phanindra Srungavarapu</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Is Local Enough? Two Models, One Broken Project",
+    "description": "Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.",
+    "datePublished": "2026-12-02",
+    "author": { "@type": "Person", "name": "Phanindra Srungavarapu" },
+    "publisher": { "@type": "Organization", "name": "Thoughts", "url": "https://thoughts.phanindra.in" },
+    "mainEntityOfPage": "https://thoughts.phanindra.in/posts/2026-12-02-two-models-one-broken-project.html"
+  }
+  </script>
+</head>
+<body>
+  <main class="container">
+    <a class="post-back" href="../index.html">← Thoughts</a>
+
+    <header class="post-header">
+      <h1 class="post-title-page">Is Local Enough? Two Models, One Broken Project</h1>
+      <p class="post-meta"><time datetime="2026-12-02">December 2, 2026</time></p>
+    </header>
+
+    <article class="post-content">
+      <p>I gave the same broken tool to two local models and let them try to fix it. This is not a benchmark. The question is more personal: are local models good enough to run real work locally, without cloud tools like Claude or Codex? For someone with around 24GB of VRAM, the two plausibly best candidates are Inkling-2-Mini and Qwen3.8-27B. That is what this post is about.</p>
+
+            <figure>
+<svg viewBox="0 0 640 400" role="img" aria-label="Hand-drawn sketch of two graphics cards stacked vertically, 5060 Ti 16GB on top and 3050 8GB below" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="wobble1" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
+  <g filter="url(#wobble1)">
+    <rect x="64" y="48" width="10" height="136" rx="3" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="76" y="42" width="500" height="148" rx="18" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
+    <rect x="96" y="58" width="458" height="116" rx="12" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="185" cy="116" r="36" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
+    <line x1="185" y1="116" x2="212" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="185" y1="116" x2="158" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="185" y1="116" x2="185" y2="86" stroke="#2c2c2c" stroke-width="2.5"/>
+    <circle cx="185" cy="116" r="10" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="335" cy="116" r="36" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
+    <line x1="335" y1="116" x2="362" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="335" y1="116" x2="308" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="335" y1="116" x2="335" y2="86" stroke="#2c2c2c" stroke-width="2.5"/>
+    <circle cx="335" cy="116" r="10" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="112" y="190" width="168" height="16" rx="4" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
+    <rect x="112" y="206" width="16" height="10" rx="2" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
+    <rect x="116" y="238" width="10" height="104" rx="3" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="3"/>
+    <rect x="128" y="232" width="400" height="118" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
+    <rect x="144" y="246" width="368" height="90" rx="10" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="210" cy="291" r="24" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
+    <line x1="210" y1="291" x2="231" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="210" y1="291" x2="189" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="210" y1="291" x2="210" y2="272" stroke="#2c2c2c" stroke-width="2.5"/>
+    <circle cx="210" cy="291" r="7" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
+    <circle cx="325" cy="291" r="24" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
+    <line x1="325" y1="291" x2="346" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="325" y1="291" x2="304" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="325" y1="291" x2="325" y2="272" stroke="#2c2c2c" stroke-width="2.5"/>
+    <circle cx="325" cy="291" r="7" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
+    <rect x="168" y="350" width="120" height="13" rx="3" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
+    <rect x="168" y="363" width="13" height="9" rx="2" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
+  </g>
+  <text x="490" y="112" font-family="monospace" font-size="23" font-weight="bold" fill="#2c2c2c" text-anchor="middle">5060 Ti</text>
+  <text x="490" y="136" font-family="monospace" font-size="18" fill="#46606f" text-anchor="middle">16GB</text>
+  <text x="452" y="287" font-family="monospace" font-size="19" font-weight="bold" fill="#2c2c2c" text-anchor="middle">3050</text>
+  <text x="452" y="310" font-family="monospace" font-size="16" fill="#46606f" text-anchor="middle">8GB</text>
+</svg>
+      </figure>
+
+      <h2><span class="section-pill sec-problem">Context</span>The problem</h2>
+
+      <p>I was working on a reverse DCF analysis tool for a stock. It pulls market data, parses four Trendlyne CSV exports (quarterly, annual, balance sheet, and cash flow), and produces five markdown reports: a reverse DCF, a GARP analysis, an industry comparison, a risk assessment, and a summary.</p>
+
+      <p>It is worth being honest about what this is, and what it is not. It is not a toy: not a single-function script, not a LeetCode problem. Several hundred lines of parsing logic, a bisection solver, scenario analysis, sensitivity tables, and a test suite of 338 tests. But it is also not a production deployment. I built it to see if it works, not to ship it. It took several iterations on an agent to get it into the shape it is in now.</p>
+
+      <p>The agent behind those iterations was Kilo Code, and that is part of the story: the models are not run as chat interfaces, they are run as agents, and the harness is what turns a model into a tool. The point of the problem is not the code itself. It mimics a realistic software development environment: the agent needs to load multiple files into context before it can understand the problem, and only then start implementing. A model whose practical context runs out before it has read the whole codebase is not working, it is guessing.</p>
+
+      <p>It was broken, though. It ran, but the output was wrong. The per-share price collapsed to effectively zero, because the code mixed rupee values and crore values across the loader, the solver, and the report generators. Several fields came back null, because the annual CSV carries CAGR values in dedicated columns that the loader skipped, and because the TTM row is often empty for exactly the metrics the reports need. In short: it processed files and produced calculations, but the end result was incomplete and contained null data.</p>
+
+<figure>
+  <svg viewBox="0 0 640 400" role="img" aria-label="A monitor showing a stock price collapsing, with negative numbers scattered around it" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
+    <text x="115" y="62" transform="rotate(-8 115 62)" font-family="monospace" font-size="18" font-weight="700" fill="#8a4a42" opacity="0.65">-3.1</text>
+    <text x="300" y="48" transform="rotate(5 300 48)" font-family="monospace" font-size="16" font-weight="700" fill="#8a4a42" opacity="0.6">-0.8</text>
+    <text x="495" y="66" transform="rotate(9 495 66)" font-family="monospace" font-size="18" font-weight="700" fill="#8a4a42" opacity="0.65">-9.4</text>
+    <text x="205" y="86" transform="rotate(-5 205 86)" font-family="monospace" font-size="15" font-weight="700" fill="#8a4a42" opacity="0.55">-12</text>
+    <text x="420" y="55" transform="rotate(7 420 55)" font-family="monospace" font-size="17" font-weight="700" fill="#8a4a42" opacity="0.6">-2.3</text>
+    <text x="55" y="196" transform="rotate(-10 55 196)" font-family="monospace" font-size="40" font-weight="700" fill="#8a4a42">-87%</text>
+    <text x="478" y="192" transform="rotate(8 478 192)" font-family="monospace" font-size="38" font-weight="700" fill="#8a4a42">-42%</text>
+    <text x="92" y="262" transform="rotate(6 92 262)" font-family="monospace" font-size="24" font-weight="700" fill="#8a4a42">-1.2</text>
+    <text x="478" y="266" transform="rotate(-6 478 266)" font-family="monospace" font-size="24" font-weight="700" fill="#8a4a42">-7.7</text>
+    <text x="140" y="356" transform="rotate(-4 140 356)" font-family="monospace" font-size="26" font-weight="700" fill="#8a4a42">-0.03</text>
+    <text x="425" y="356" transform="rotate(5 425 356)" font-family="monospace" font-size="27" font-weight="700" fill="#8a4a42">-99%</text>
+    <rect x="218" y="173" width="230" height="140" rx="12" fill="#2c2c2c" opacity="0.12"/>
+    <rect x="210" y="165" width="230" height="140" rx="12" fill="#46606f" stroke="#2c2c2c" stroke-width="4"/>
+    <rect x="225" y="180" width="200" height="105" rx="6" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
+    <line x1="240" y1="202" x2="410" y2="202" stroke="#46606f" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.5"/>
+    <polyline points="240,204 282,218 315,228 350,248 388,258 410,274" fill="none" stroke="#8a4a42" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="410,274 398,273 405,263" fill="#8a4a42"/>
+    <rect x="315" y="305" width="24" height="18" fill="#2c2c2c"/>
+    <rect x="265" y="323" width="130" height="12" rx="6" fill="#2c2c2c"/>
+  </svg>
+</figure>
+
+      <p>The bug was not a single line. The unit confusion ran through every layer that read the same numbers. The loader had to handle duplicate row labels, percentages, URLs, and NaN values in the CSVs. The reports needed fallback chains for EBITDA, OPM, NPM, EPS, and CAGRs, and the tests had to be rewritten to match. A fix that touched one layer had to be reflected everywhere else. This is the kind of task I gave both models: not "fix this function", but "make the tool produce correct output, end to end."</p>
+
+      <h2><span class="section-pill sec-setup">Hardware</span>The setup</h2>
+
+      <p>The project was built with Qwen3.6 on a single GPU, the RTX 5060 Ti. It worked for a while, but Qwen3.6 exhausted its context window around 85k to 90k tokens, leaving a working window of roughly 45k. That is the gravity of free context space: the agent cannot understand a codebase it has not loaded, and the window fills with every file read, tool call, and test result.</p>
+
+      <p>Once I added a second GPU, the RTX 3050, the picture changed. The extra memory unlocked bigger models: Qwen3.8-27B and Inkling-2-Mini. Both were run with a 196,608-token context on the two-GPU setup, which together give 24GB of VRAM.</p>
+
+      <p>Inkling-2-Mini (Thinking Machines Lab, November 2026) is a sparse mixture-of-experts transformer with 26.4B total parameters and 3.4B active, routing each token to 8 of 128 experts. It is also a looped transformer: 24 layers, of which the middle 12 run three times with shared weights, giving 48 layer applications per token from 24 stored layers. Attention is hybrid, local and global. The full context window is 1M tokens. The checkpoint is about 20GB, trained in NVFP4 with the last four layers in MXFP8, which is what makes it practical for local hardware.</p>
+
+      <p>Qwen3.8-27B (Qwen Team, August 2026) is a 27B model, but not a vanilla transformer either. It is a hybrid: gated DeltaNet linear attention and gated full attention, 64 layers in repeating blocks of three linear layers and one full attention layer. It natively supports 262,144 tokens of context, and can be extended to 1M with YaRN scaling. It thinks by default, with tunable reasoning effort.</p>
+
+            <figure>
+        <svg viewBox="0 0 640 400" role="img" aria-label="Two robots side by side, a heavy-headed Qwen3.8-27B with hybrid blocks and a light-headed Inkling-2-Mini with a looping stack" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
+          <rect x="140" y="256" width="18" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="200" y="256" width="18" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="120" y="168" width="130" height="92" rx="12" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3.5"/>
+          <rect x="142" y="180" width="15" height="64" rx="3" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="164" y="180" width="15" height="64" rx="3" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="186" y="180" width="15" height="64" rx="3" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="208" y="180" width="28" height="64" rx="4" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="100" y="52" width="170" height="118" rx="18" fill="#e4e2dc" stroke="#2c2c2c" stroke-width="4"/>
+          <circle cx="155" cy="92" r="7" fill="#2c2c2c"/>
+          <circle cx="215" cy="92" r="7" fill="#2c2c2c"/>
+          <line x1="165" y1="115" x2="205" y2="115" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
+          <text x="185" y="328" font-family="monospace" font-size="20" font-weight="700" fill="#2c2c2c" text-anchor="middle">Qwen3.8-27B</text>
+          <text x="185" y="350" font-family="monospace" font-size="13" fill="#46606f" text-anchor="middle">27B hybrid</text>
+          <rect x="430" y="256" width="16" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="485" y="256" width="16" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="405" y="178" width="115" height="80" rx="12" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3.5"/>
+          <rect x="418" y="188" width="80" height="16" rx="4" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="418" y="208" width="80" height="16" rx="4" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="418" y="228" width="80" height="16" rx="4" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <path d="M505 244 C530 238 530 192 505 186" fill="none" stroke="#5a7a6a" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="505,186 518,183 516,195" fill="#5a7a6a"/>
+          <rect x="451" y="164" width="22" height="14" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="400" y="82" width="125" height="82" rx="16" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
+          <circle cx="437" cy="108" r="6" fill="#2c2c2c"/>
+          <circle cx="485" cy="108" r="6" fill="#2c2c2c"/>
+          <line x1="447" y1="128" x2="478" y2="128" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
+          <text x="463" y="328" font-family="monospace" font-size="20" font-weight="700" fill="#2c2c2c" text-anchor="middle">Inkling-2-Mini</text>
+          <text x="463" y="350" font-family="monospace" font-size="13" fill="#46606f" text-anchor="middle">Mini looped</text>
+        </svg>
+      </figure>
+      <table>
+        <caption>The two models at a glance</caption>
+        <thead>
+          <tr><th></th><th>Inkling-2-Mini</th><th>Qwen3.8-27B</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Architecture</td><td>Sparse MoE, looped: 24 stored layers, the middle 12 run three times</td><td>Hybrid linear and full attention, 64 layers</td></tr>
+          <tr><td>Parameters</td><td>26.4B total, 3.4B active</td><td>27B</td></tr>
+          <tr><td>Native context</td><td>1M</td><td>262,144 (1M with YaRN)</td></tr>
+          <tr><td>Headroom at 196,608</td><td>roughly 800K</td><td>roughly 65K</td></tr>
+          <tr><td>Outcome</td><td>16 files, 248 insertions, 122 deletions, 429 tests</td><td>7 files, 34 insertions, 30 deletions, 338 tests</td></tr>
+        </tbody>
+      </table>
+
+      <p>Both models ran locally on the same hardware: an NVIDIA GeForce RTX 5060 Ti (16GB) and an NVIDIA GeForce RTX 3050 (8GB). The runs used llama.cpp (v1.1.0-dev, build 3642) with:</p>
+
+      <ul>
+        <li>Flash attention on</li>
+        <li>A q4_0 KV cache for K and V</li>
+        <li>A 196,608-token context, layer split across both GPUs</li>
+        <li>A 256-token batch with a 32-token ubatch, one parallel sequence, and no auto-fit</li>
+      </ul>
+
+      <p>The two models were split differently across the GPUs: Inkling with a tensor split of 8,40, and Qwen with 2,5.</p>
+
+      <p>Inkling has 1M tokens natively. Qwen has 262,144 natively, and roughly 1M only if you extend it. At the working context of 196,608 tokens, Inkling has roughly 800K tokens of headroom, while Qwen has roughly 65K. Headroom is not the same as capability, but it matters for a task like this one. A multi-file agentic session grows quickly, and Inkling's looped design also does more serial computation per token, which is a different kind of headroom than a longer window. Long-context tasks are where the looping shows up in the benchmarks, such as GraphWalks BFS and MRCR v2.</p>
+
+      <h2><span class="section-pill sec-happened">Results</span>What happened</h2>
+
+      <p>Inkling produced the fix in a single commit: 16 files, 248 insertions, 122 deletions, and 429 tests passing (up from 338). It also ran a follow-up pass with compacted context, proactively compacting the session rather than waiting for exhaustion. I could not tell from the commit alone what the first pass gave versus the follow-up, so I do not pretend to know.</p>
+
+      <p>Qwen was half-implemented: 7 files, 34 insertions, 30 deletions, still 338 tests. The fix was essentially the same unit correction, applied narrowly, without the broader changes. Once its first pass had completed, which had taken so much time, I did not bother compacting the session and following up with fixes for later bugs.</p>
+
+                  <figure>
+        <svg viewBox="0 0 640 400" role="img" aria-label="Two robots in a race, an athletic one at the finish line and a slow one in the middle with a dashed ghost at the line" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="checker" width="14" height="14" patternUnits="userSpaceOnUse">
+                      <rect width="14" height="14" fill="#f0efeb"/>
+                      <rect width="7" height="7" fill="#2c2c2c"/>
+                      <rect x="7" y="7" width="7" height="7" fill="#2c2c2c"/>
+                    </pattern>
+                  </defs>
+                  <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
+                  <rect x="30" y="140" width="570" height="160" rx="12" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+                  <line x1="30" y1="222" x2="600" y2="222" stroke="#2c2c2c" stroke-width="2" stroke-dasharray="10 10" opacity="0.35"/>
+                  <rect x="556" y="140" width="14" height="160" fill="url(#checker)" stroke="#2c2c2c" stroke-width="2.5"/>
+                  <line x1="430" y1="152" x2="468" y2="152" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="436" y1="170" x2="468" y2="170" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="442" y1="188" x2="468" y2="188" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="530" y1="204" x2="552" y2="224" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="530" y1="204" x2="508" y2="224" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="524" y1="176" x2="506" y2="194" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="516" y="172" width="28" height="34" rx="8" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3" transform="rotate(-12 530 189)"/>
+                  <rect x="520" y="144" width="28" height="28" rx="6" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3" transform="rotate(-12 534 158)"/>
+                  <circle cx="541" cy="156" r="3" fill="#2c2c2c"/>
+                  <line x1="332" y1="288" x2="352" y2="300" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="332" y1="288" x2="316" y2="300" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
+                  <line x1="332" y1="260" x2="324" y2="284" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/>
+                  <rect x="318" y="254" width="28" height="36" rx="8" fill="#e4e2dc" stroke="#2c2c2c" stroke-width="3" transform="rotate(10 332 272)"/>
+                  <rect x="320" y="232" width="26" height="24" rx="6" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3" transform="rotate(10 333 244)"/>
+                  <circle cx="330" cy="242" r="3" fill="#2c2c2c"/>
+                  <line x1="362" y1="292" x2="505" y2="292" stroke="#46606f" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round" opacity="0.8"/>
+                  <rect x="512" y="232" width="22" height="20" rx="5" fill="none" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5"/>
+                  <rect x="514" y="254" width="24" height="28" rx="6" fill="none" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5"/>
+                  <line x1="526" y1="282" x2="540" y2="298" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+                  <line x1="526" y1="282" x2="512" y2="298" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+                  <text x="530" y="330" font-family="monospace" font-size="17" font-weight="700" fill="#2c2c2c" text-anchor="middle">Inkling-2-Mini</text>
+                  <text x="335" y="330" font-family="monospace" font-size="17" font-weight="700" fill="#2c2c2c" text-anchor="middle">Qwen3.8-27B</text>
+                  <text x="330" y="358" font-family="monospace" font-size="13" fill="#46606f" text-anchor="middle">Qwen can still finish, given more time</text>
+                </svg>
+      </figure>
+
+      <p>So: would Qwen3.8 have produced quality output given more time? Honestly, we do not know. It is a strong hybrid model with a native 256K window and a documented path to 1M. Its first pass was narrow but real. But we never saw it finish, and I should not pretend otherwise.</p>
+
+      <h2><span class="section-pill sec-caveat">Honesty</span>The caveat that matters most</h2>
+
+      <p>Neither branch's financial calculations were validated by me. The Inkling commit message says it plainly: "appeared to have fixed all issues, not tested financial calculations and judgement." The tool is not a trusted financial calculator until someone checks the math by hand. I am not going to claim otherwise in this post.</p>
+
+      
+
+      <h2><span class="section-pill sec-takeaways">Takeaways</span>What I take from it</h2>
+
+      <p>The difference between the two models here is architecture, not benchmarks. Inkling-2-Mini is a looped sparse transformer with a 1M native window, trained in 4-bit precision. Qwen3.8-27B is a hybrid transformer, natively 256K, with a documented path to 1M. Both were given the same problem and the same hardware. For someone with around 24GB of VRAM, these are the two plausibly best local models, and the difference between them shows up in the work, not in the numbers.</p>
+
+      <p>The part of this that is most worth repeating is not about the models at all. It is about the workflow, and it is the part that decides whether a local model is worth using:</p>
+
+      <ul>
+        <li><strong>Run the model as an agent, not a chat interface.</strong> Kilo Code was the harness for every run here. The model reads files, runs tools, and edits code, and the harness is what makes that possible.</li>
+        <li><strong>Compact sessions proactively.</strong> Inkling ran a follow-up pass with compacted context. Qwen ran a first pass so long that I did not bother. Compaction is a habit, not a rescue.</li>
+        <li><strong>Always keep a working document for the agent to keep track of the work.</strong> The reverse-dcf project has an AGENTS.md that carries the project structure, the data sources, the key assumptions, the test suite, and how to run it. The agent can re-read that document instead of re-deriving the project from scratch.</li>
+      </ul>
+
+            <figure>
+        <svg viewBox="0 0 640 400" role="img" aria-label="A robot head with a green brain inside, signal lines fanning out to a harness of tools, and a session process flow of track the session, compact the session and best output" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
+          <line x1="135" y1="170" x2="135" y2="240" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="135,248 128,237 142,237" fill="#46606f"/>
+          <line x1="210" y1="90" x2="438" y2="96" stroke="#46606f" stroke-width="2.5" opacity="0.6"/>
+          <line x1="210" y1="90" x2="438" y2="158" stroke="#46606f" stroke-width="2.5" opacity="0.6"/>
+          <line x1="210" y1="90" x2="438" y2="220" stroke="#46606f" stroke-width="2.5" opacity="0.6"/>
+          <text x="470" y="44" font-family="monospace" font-size="12" font-weight="700" fill="#46606f" letter-spacing="2" text-anchor="middle">HARNESS</text>
+          <rect x="395" y="56" width="150" height="196" rx="14" fill="none" stroke="#46606f" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.8"/>
+          <rect x="438" y="70" width="64" height="52" rx="8" fill="#2c2c2c" stroke="#2c2c2c" stroke-width="3"/>
+          <text x="470" y="103" font-family="monospace" font-size="20" font-weight="700" fill="#f0efeb" text-anchor="middle">&gt;_</text>
+          <rect x="438" y="132" width="64" height="52" rx="8" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
+          <path d="M502 132 L502 148 L486 132 Z" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2"/>
+          <line x1="450" y1="156" x2="478" y2="156" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+          <line x1="450" y1="168" x2="486" y2="168" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+          <rect x="438" y="194" width="64" height="52" rx="8" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+          <circle cx="466" cy="208" r="9" fill="none" stroke="#46606f" stroke-width="4"/>
+          <line x1="473" y1="215" x2="484" y2="226" stroke="#46606f" stroke-width="4" stroke-linecap="round"/>
+          <line x1="185" y1="36" x2="185" y2="20" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="185" cy="15" r="5.5" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
+          <rect x="60" y="36" width="150" height="108" rx="20" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
+          <rect x="88" y="60" width="94" height="58" rx="16" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3"/>
+          <path d="M94 82 Q106 74 118 82 Q130 90 142 82 Q154 74 166 82" fill="none" stroke="#f0efeb" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M94 100 Q106 92 118 100 Q130 108 142 100 Q154 92 166 100" fill="none" stroke="#f0efeb" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="135" y="162" font-family="monospace" font-size="16" font-weight="700" fill="#2c2c2c" text-anchor="middle">LLM</text>
+          <text x="430" y="256" font-family="monospace" font-size="12" font-weight="700" fill="#46606f" letter-spacing="2" text-anchor="middle">SESSION PROCESSES</text>
+          <rect x="40" y="262" width="170" height="72" rx="12" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
+          <rect x="56" y="282" width="22" height="28" rx="2" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
+          <line x1="61" y1="292" x2="73" y2="292" stroke="#46606f" stroke-width="2" stroke-linecap="round"/>
+          <line x1="61" y1="300" x2="73" y2="300" stroke="#46606f" stroke-width="2" stroke-linecap="round"/>
+          <text x="92" y="294" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">Track the</text>
+          <text x="92" y="314" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">session</text>
+          <line x1="212" y1="298" x2="243" y2="298" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="245,298 236,293 236,303" fill="#46606f"/>
+          <rect x="245" y="262" width="170" height="72" rx="12" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
+          <line x1="263" y1="290" x2="287" y2="290" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="263" y1="298" x2="287" y2="298" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="263" y1="306" x2="287" y2="306" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="275" y1="312" x2="275" y2="326" stroke="#b5764a" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="275,329 270,322 280,322" fill="#b5764a"/>
+          <text x="302" y="294" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">Compact the</text>
+          <text x="302" y="314" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">session</text>
+          <line x1="417" y1="298" x2="468" y2="298" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="470,298 461,293 461,303" fill="#46606f"/>
+          <rect x="470" y="262" width="130" height="72" rx="12" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
+          <circle cx="492" cy="298" r="11" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="2.5"/>
+          <path d="M486 298 L491 304 L499 291" fill="none" stroke="#f0efeb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="512" y="294" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">Best</text>
+          <text x="512" y="314" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">output</text>
+        </svg>
+      </figure>
+
+      <div class="callout">
+        <p>The honest bottom line is not that Inkling is better. It is that the kind of headroom each model has is shaped by its architecture, and that no architecture, however capable, fixes a broken tool by itself. The result is still open: we never saw Qwen finish, and neither branch's math has been checked by hand.</p>
+      </div>
+    </article>
+
+    <footer class="post-signoff">
+      <p class="post-signoff-thanks">Thanks for reading.</p>
+      <p class="post-signoff-name">Phanindra Srungavarapu</p>
+    </footer>
+  </main>
+</body>
+</html>
