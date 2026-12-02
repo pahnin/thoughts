@@ -243,3 +243,44 @@ body {
   .post-content { font-size: 16px; }
   .post-title { font-size: 18px; }
 }
+
+/* ---- Tags (pills) ---- */
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.post-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #3c5a4b;
+  background: var(--accent-light);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* ---- Sign-off ---- */
+.post-signoff {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+.post-signoff-thanks {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.post-signoff-name {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
