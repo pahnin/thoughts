@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="date" content="2026-12-02">
-  <meta name="description" content="Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.">
+  <meta name="description" content="Are local models good enough to run real work locally? Inkling-2-Mini and Qwen3.8-27B tried to fix the same broken tool on an RTX 5060 Ti (16GB) plus a 3050 (8GB), without cloud tools like Claude or Codex.">
   <meta name="author" content="Phanindra Srungavarapu">
-  <meta name="tags" content="models, local-llms, architecture, comparison">
+  <meta name="tags" content="models, local-llms, 5060-ti, inkling-2-mini, qwen3.8-27b">
   <link rel="canonical" href="https://thoughts.phanindra.in/posts/2026-12-02-two-models-one-broken-project.html">
-  <meta property="og:title" content="Is Local Enough? Two Models, One Broken Project">
-  <meta property="og:description" content="Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.">
+  <meta property="og:title" content="Inkling-2-Mini vs Qwen3.8-27B on a 5060 Ti">
+  <meta property="og:description" content="Are local models good enough to run real work locally? Inkling-2-Mini and Qwen3.8-27B tried to fix the same broken tool on an RTX 5060 Ti (16GB) plus a 3050 (8GB), without cloud tools like Claude or Codex.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://thoughts.phanindra.in/posts/2026-12-02-two-models-one-broken-project.html">
   <meta property="og:site_name" content="Thoughts">
   <meta property="og:locale" content="en_GB">
   <meta property="article:published_time" content="2026-12-02">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Is Local Enough? Two Models, One Broken Project">
-  <meta name="twitter:description" content="Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.">
-  <title>Is Local Enough? Two Models, One Broken Project | Phanindra Srungavarapu</title>
+  <meta name="twitter:title" content="Inkling-2-Mini vs Qwen3.8-27B on a 5060 Ti">
+  <meta name="twitter:description" content="Are local models good enough to run real work locally? Inkling-2-Mini and Qwen3.8-27B tried to fix the same broken tool on an RTX 5060 Ti (16GB) plus a 3050 (8GB), without cloud tools like Claude or Codex.">
+  <title>Inkling-2-Mini vs Qwen3.8-27B on a 5060 Ti | Phanindra Srungavarapu</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Is Local Enough? Two Models, One Broken Project",
-    "description": "Are local models good enough to run real work locally? Two of the best models for a 24GB VRAM setup tried to fix the same broken tool, without cloud tools like Claude or Codex.",
+    "headline": "Inkling-2-Mini vs Qwen3.8-27B on a 5060 Ti",
+    "description": "Are local models good enough to run real work locally? Inkling-2-Mini and Qwen3.8-27B tried to fix the same broken tool on an RTX 5060 Ti (16GB) plus a 3050 (8GB), without cloud tools like Claude or Codex.",
     "datePublished": "2026-12-02",
     "author": { "@type": "Person", "name": "Phanindra Srungavarapu" },
     "publisher": { "@type": "Organization", "name": "Thoughts", "url": "https://thoughts.phanindra.in" },
@@ -46,52 +46,39 @@
       <p>I gave the same broken tool to two local models and let them try to fix it. This is not a benchmark. The question is more personal: are local models good enough to run real work locally, without cloud tools like Claude or Codex? For someone with around 24GB of VRAM, the two plausibly best candidates are Inkling-2-Mini and Qwen3.8-27B. That is what this post is about.</p>
 
             <figure>
-<svg viewBox="0 0 640 400" role="img" aria-label="Hand-drawn sketch of two graphics cards stacked vertically, 5060 Ti 16GB on top and 3050 8GB below" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="wobble1" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/>
-    </filter>
-  </defs>
-  <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
-  <g filter="url(#wobble1)">
-    <rect x="64" y="48" width="10" height="136" rx="3" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="3"/>
-    <rect x="76" y="42" width="500" height="148" rx="18" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
-    <rect x="96" y="58" width="458" height="116" rx="12" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
-    <circle cx="185" cy="116" r="36" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
-    <line x1="185" y1="116" x2="212" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="185" y1="116" x2="158" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="185" y1="116" x2="185" y2="86" stroke="#2c2c2c" stroke-width="2.5"/>
-    <circle cx="185" cy="116" r="10" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
-    <circle cx="335" cy="116" r="36" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
-    <line x1="335" y1="116" x2="362" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="335" y1="116" x2="308" y2="132" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="335" y1="116" x2="335" y2="86" stroke="#2c2c2c" stroke-width="2.5"/>
-    <circle cx="335" cy="116" r="10" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
-    <rect x="112" y="190" width="168" height="16" rx="4" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
-    <rect x="112" y="206" width="16" height="10" rx="2" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
-    <rect x="116" y="238" width="10" height="104" rx="3" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="3"/>
-    <rect x="128" y="232" width="400" height="118" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
-    <rect x="144" y="246" width="368" height="90" rx="10" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
-    <circle cx="210" cy="291" r="24" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
-    <line x1="210" y1="291" x2="231" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="210" y1="291" x2="189" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="210" y1="291" x2="210" y2="272" stroke="#2c2c2c" stroke-width="2.5"/>
-    <circle cx="210" cy="291" r="7" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
-    <circle cx="325" cy="291" r="24" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3.5"/>
-    <line x1="325" y1="291" x2="346" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="325" y1="291" x2="304" y2="303" stroke="#2c2c2c" stroke-width="2.5"/>
-    <line x1="325" y1="291" x2="325" y2="272" stroke="#2c2c2c" stroke-width="2.5"/>
-    <circle cx="325" cy="291" r="7" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
-    <rect x="168" y="350" width="120" height="13" rx="3" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
-    <rect x="168" y="363" width="13" height="9" rx="2" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
-  </g>
-  <text x="490" y="112" font-family="monospace" font-size="23" font-weight="bold" fill="#2c2c2c" text-anchor="middle">5060 Ti</text>
-  <text x="490" y="136" font-family="monospace" font-size="18" fill="#46606f" text-anchor="middle">16GB</text>
-  <text x="452" y="287" font-family="monospace" font-size="19" font-weight="bold" fill="#2c2c2c" text-anchor="middle">3050</text>
-  <text x="452" y="310" font-family="monospace" font-size="16" fill="#46606f" text-anchor="middle">8GB</text>
-</svg>
-      </figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="Two graphics cards: RTX 5060 Ti 16GB and RTX 3050 8GB, together 24GB of VRAM for a 196,608 token context">
+    <title>RTX 5060 Ti + RTX 3050 = 24GB VRAM</title>
+    <desc>An RTX 5060 Ti (16GB) stacked above an RTX 3050 (8GB), feeding a 196,608 token context layer-split across both GPUs.</desc>
+    <rect x="0" y="0" width="640" height="250" fill="#f5f4f0"/>
+    <rect x="36" y="26" width="330" height="80" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="92" cy="66" r="24" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="92" cy="66" r="8" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="92" y1="42" x2="92" y2="58" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="92" y1="74" x2="92" y2="90" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="68" y1="66" x2="84" y2="66" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="100" y1="66" x2="116" y2="66" stroke="#2c2c2c" stroke-width="2.5"/>
+    <text x="140" y="60" font-family="ui-monospace, monospace" font-size="17" font-weight="700" fill="#2c2c2c">RTX 5060 Ti</text>
+    <text x="140" y="84" font-family="ui-monospace, monospace" font-size="13" fill="#46606f">16GB</text>
+    <rect x="330" y="86" width="22" height="8" rx="2" fill="#2c2c2c" opacity="0.3"/>
+    <rect x="36" y="116" width="330" height="80" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="92" cy="156" r="24" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3"/>
+    <circle cx="92" cy="156" r="8" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="92" y1="132" x2="92" y2="148" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="92" y1="164" x2="92" y2="180" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="68" y1="156" x2="84" y2="156" stroke="#2c2c2c" stroke-width="2.5"/>
+    <line x1="100" y1="156" x2="116" y2="156" stroke="#2c2c2c" stroke-width="2.5"/>
+    <text x="140" y="150" font-family="ui-monospace, monospace" font-size="17" font-weight="700" fill="#2c2c2c">RTX 3050</text>
+    <text x="140" y="174" font-family="ui-monospace, monospace" font-size="13" fill="#46606f">8GB</text>
+    <rect x="330" y="176" width="22" height="8" rx="2" fill="#2c2c2c" opacity="0.3"/>
+    <path d="M400 66 v90" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M400 66 h12 M400 156 h12" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="424" y="86" font-family="ui-monospace, monospace" font-size="34" font-weight="700" fill="#2c2c2c">24GB</text>
+    <text x="424" y="108" font-family="ui-monospace, monospace" font-size="11" letter-spacing="2" fill="#999">VRAM TOTAL</text>
+    <text x="424" y="136" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#46606f">196,608 tokens</text>
+    <text x="424" y="156" font-family="ui-monospace, monospace" font-size="11" fill="#555">context, layer-split</text>
+    <text x="424" y="172" font-family="ui-monospace, monospace" font-size="11" fill="#555">across both GPUs</text>
+  </svg>
+</figure>
 
       <h2><span class="section-pill sec-problem">Context</span>The problem</h2>
 
@@ -104,27 +91,33 @@
       <p>It was broken, though. It ran, but the output was wrong. The per-share price collapsed to effectively zero, because the code mixed rupee values and crore values across the loader, the solver, and the report generators. Several fields came back null, because the annual CSV carries CAGR values in dedicated columns that the loader skipped, and because the TTM row is often empty for exactly the metrics the reports need. In short: it processed files and produced calculations, but the end result was incomplete and contained null data.</p>
 
 <figure>
-  <svg viewBox="0 0 640 400" role="img" aria-label="A monitor showing a stock price collapsing, with negative numbers scattered around it" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
-    <text x="115" y="62" transform="rotate(-8 115 62)" font-family="monospace" font-size="18" font-weight="700" fill="#8a4a42" opacity="0.65">-3.1</text>
-    <text x="300" y="48" transform="rotate(5 300 48)" font-family="monospace" font-size="16" font-weight="700" fill="#8a4a42" opacity="0.6">-0.8</text>
-    <text x="495" y="66" transform="rotate(9 495 66)" font-family="monospace" font-size="18" font-weight="700" fill="#8a4a42" opacity="0.65">-9.4</text>
-    <text x="205" y="86" transform="rotate(-5 205 86)" font-family="monospace" font-size="15" font-weight="700" fill="#8a4a42" opacity="0.55">-12</text>
-    <text x="420" y="55" transform="rotate(7 420 55)" font-family="monospace" font-size="17" font-weight="700" fill="#8a4a42" opacity="0.6">-2.3</text>
-    <text x="55" y="196" transform="rotate(-10 55 196)" font-family="monospace" font-size="40" font-weight="700" fill="#8a4a42">-87%</text>
-    <text x="478" y="192" transform="rotate(8 478 192)" font-family="monospace" font-size="38" font-weight="700" fill="#8a4a42">-42%</text>
-    <text x="92" y="262" transform="rotate(6 92 262)" font-family="monospace" font-size="24" font-weight="700" fill="#8a4a42">-1.2</text>
-    <text x="478" y="266" transform="rotate(-6 478 266)" font-family="monospace" font-size="24" font-weight="700" fill="#8a4a42">-7.7</text>
-    <text x="140" y="356" transform="rotate(-4 140 356)" font-family="monospace" font-size="26" font-weight="700" fill="#8a4a42">-0.03</text>
-    <text x="425" y="356" transform="rotate(5 425 356)" font-family="monospace" font-size="27" font-weight="700" fill="#8a4a42">-99%</text>
-    <rect x="218" y="173" width="230" height="140" rx="12" fill="#2c2c2c" opacity="0.12"/>
-    <rect x="210" y="165" width="230" height="140" rx="12" fill="#46606f" stroke="#2c2c2c" stroke-width="4"/>
-    <rect x="225" y="180" width="200" height="105" rx="6" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3"/>
-    <line x1="240" y1="202" x2="410" y2="202" stroke="#46606f" stroke-width="2.5" stroke-dasharray="6 6" opacity="0.5"/>
-    <polyline points="240,204 282,218 315,228 350,248 388,258 410,274" fill="none" stroke="#8a4a42" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <polygon points="410,274 398,273 405,263" fill="#8a4a42"/>
-    <rect x="315" y="305" width="24" height="18" fill="#2c2c2c"/>
-    <rect x="265" y="323" width="130" height="12" rx="6" fill="#2c2c2c"/>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-label="The broken tool: per-share price collapses, fields come back null, reports stay incomplete">
+    <title>The tool ran, but the output was wrong</title>
+    <desc>A chart of the per-share price collapsing toward zero, with three failure modes: rupee versus crore unit mix-up, skipped CAGR columns producing null fields, and incomplete reports.</desc>
+    <rect x="0" y="0" width="640" height="260" fill="#f5f4f0"/>
+    <rect x="18" y="18" width="330" height="224" rx="12" fill="#faf9f6" stroke="#e5e2dd"/>
+    <text x="36" y="46" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1.5" fill="#555">PER-SHARE PRICE</text>
+    <line x1="52" y1="60" x2="52" y2="186" stroke="#2c2c2c" stroke-width="2"/>
+    <line x1="52" y1="186" x2="326" y2="186" stroke="#2c2c2c" stroke-width="2"/>
+    <line x1="52" y1="106" x2="326" y2="106" stroke="#e5e2dd" stroke-dasharray="4 4"/>
+    <line x1="52" y1="146" x2="326" y2="146" stroke="#e5e2dd" stroke-dasharray="4 4"/>
+    <polyline points="56,72 112,96 172,124 236,152 322,178" fill="none" stroke="#8a4a42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="322,178 302.2,181.4 307.4,164.2" fill="#8a4a42"/>
+    <text x="60" y="70" font-family="ui-monospace, monospace" font-size="10" fill="#8a4a42">unit confusion</text>
+    <text x="52" y="204" font-family="ui-monospace, monospace" font-size="10" fill="#999">loader → solver → reports</text>
+    <text x="486" y="46" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2c2c2c">WHAT WENT WRONG</text>
+    <rect x="368" y="60" width="252" height="48" rx="10" fill="#faf9f6" stroke="#e5e2dd"/>
+    <circle cx="392" cy="84" r="6" fill="#8a4a42"/>
+    <text x="410" y="80" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2c2c2c">Unit mix-up</text>
+    <text x="410" y="98" font-family="ui-monospace, monospace" font-size="10" fill="#555">rupees vs crores</text>
+    <rect x="368" y="118" width="252" height="48" rx="10" fill="#faf9f6" stroke="#e5e2dd"/>
+    <circle cx="392" cy="142" r="6" fill="#b5764a"/>
+    <text x="410" y="138" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2c2c2c">Null fields</text>
+    <text x="410" y="156" font-family="ui-monospace, monospace" font-size="10" fill="#555">CAGR columns skipped</text>
+    <rect x="368" y="176" width="252" height="48" rx="10" fill="#faf9f6" stroke="#e5e2dd"/>
+    <circle cx="392" cy="200" r="6" fill="#46606f"/>
+    <text x="410" y="196" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#2c2c2c">Incomplete reports</text>
+    <text x="410" y="214" font-family="ui-monospace, monospace" font-size="10" fill="#555">end-to-end fix needed</text>
   </svg>
 </figure>
 
@@ -141,38 +134,35 @@
       <p>Qwen3.8-27B (Qwen Team, August 2026) is a 27B model, but not a vanilla transformer either. It is a hybrid: gated DeltaNet linear attention and gated full attention, 64 layers in repeating blocks of three linear layers and one full attention layer. It natively supports 262,144 tokens of context, and can be extended to 1M with YaRN scaling. It thinks by default, with tunable reasoning effort.</p>
 
             <figure>
-        <svg viewBox="0 0 640 400" role="img" aria-label="Two robots side by side, a heavy-headed Qwen3.8-27B with hybrid blocks and a light-headed Inkling-2-Mini with a looping stack" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
-          <rect x="140" y="256" width="18" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="200" y="256" width="18" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="120" y="168" width="130" height="92" rx="12" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3.5"/>
-          <rect x="142" y="180" width="15" height="64" rx="3" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="164" y="180" width="15" height="64" rx="3" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="186" y="180" width="15" height="64" rx="3" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="208" y="180" width="28" height="64" rx="4" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="100" y="52" width="170" height="118" rx="18" fill="#e4e2dc" stroke="#2c2c2c" stroke-width="4"/>
-          <circle cx="155" cy="92" r="7" fill="#2c2c2c"/>
-          <circle cx="215" cy="92" r="7" fill="#2c2c2c"/>
-          <line x1="165" y1="115" x2="205" y2="115" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
-          <text x="185" y="328" font-family="monospace" font-size="20" font-weight="700" fill="#2c2c2c" text-anchor="middle">Qwen3.8-27B</text>
-          <text x="185" y="350" font-family="monospace" font-size="13" fill="#46606f" text-anchor="middle">27B hybrid</text>
-          <rect x="430" y="256" width="16" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="485" y="256" width="16" height="24" rx="4" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="405" y="178" width="115" height="80" rx="12" fill="#f0efeb" stroke="#2c2c2c" stroke-width="3.5"/>
-          <rect x="418" y="188" width="80" height="16" rx="4" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="418" y="208" width="80" height="16" rx="4" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="418" y="228" width="80" height="16" rx="4" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <path d="M505 244 C530 238 530 192 505 186" fill="none" stroke="#5a7a6a" stroke-width="4" stroke-linecap="round"/>
-          <polygon points="505,186 518,183 516,195" fill="#5a7a6a"/>
-          <rect x="451" y="164" width="22" height="14" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="400" y="82" width="125" height="82" rx="16" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
-          <circle cx="437" cy="108" r="6" fill="#2c2c2c"/>
-          <circle cx="485" cy="108" r="6" fill="#2c2c2c"/>
-          <line x1="447" y1="128" x2="478" y2="128" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
-          <text x="463" y="328" font-family="monospace" font-size="20" font-weight="700" fill="#2c2c2c" text-anchor="middle">Inkling-2-Mini</text>
-          <text x="463" y="350" font-family="monospace" font-size="13" fill="#46606f" text-anchor="middle">Mini looped</text>
-        </svg>
-      </figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="Inkling-2-Mini and Qwen3.8-27B compared: headroom at 196,608 tokens is roughly 800K versus roughly 65K">
+    <title>Inkling-2-Mini vs Qwen3.8-27B</title>
+    <desc>Two model cards side by side with key facts, and a bar chart comparing headroom at 196,608 tokens: Inkling-2-Mini around 800K, Qwen3.8-27B around 65K.</desc>
+    <rect x="0" y="0" width="640" height="300" fill="#f5f4f0"/>
+    <rect x="32" y="22" width="272" height="140" rx="14" fill="#faf9f6" stroke="#e5e2dd"/>
+    <circle cx="64" cy="54" r="10" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="2.5"/>
+    <text x="84" y="50" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#2c2c2c">Inkling-2-Mini</text>
+    <text x="84" y="68" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#3c5a4b">LOOPED SPARSE MoE</text>
+    <text x="48" y="98" font-family="ui-monospace, monospace" font-size="11" fill="#555">26.4B total · 3.4B active</text>
+    <text x="48" y="120" font-family="ui-monospace, monospace" font-size="11" fill="#555">1M native context</text>
+    <text x="48" y="142" font-family="ui-monospace, monospace" font-size="11" fill="#555">NVFP4, last 4 layers MXFP8</text>
+    <rect x="336" y="22" width="272" height="140" rx="14" fill="#faf9f6" stroke="#e5e2dd"/>
+    <circle cx="368" cy="54" r="10" fill="#46606f" stroke="#2c2c2c" stroke-width="2.5"/>
+    <text x="388" y="50" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#2c2c2c">Qwen3.8-27B</text>
+    <text x="388" y="68" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1.2" fill="#46606f">HYBRID LINEAR + FULL</text>
+    <text x="352" y="98" font-family="ui-monospace, monospace" font-size="11" fill="#555">27B parameters</text>
+    <text x="352" y="120" font-family="ui-monospace, monospace" font-size="11" fill="#555">262K native · 1M w/ YaRN</text>
+    <text x="352" y="142" font-family="ui-monospace, monospace" font-size="11" fill="#555">thinks by default</text>
+    <text x="32" y="192" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2c2c2c">HEADROOM AT 196,608</text>
+    <text x="32" y="210" font-family="ui-monospace, monospace" font-size="10" fill="#555">Inkling-2-Mini</text>
+    <rect x="32" y="216" width="520" height="18" rx="6" fill="#e5e2dd"/>
+    <rect x="32" y="216" width="460" height="18" rx="6" fill="#5a7a6a"/>
+    <text x="504" y="230" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#3c5a4b">~800K</text>
+    <text x="32" y="248" font-family="ui-monospace, monospace" font-size="10" fill="#555">Qwen3.8-27B</text>
+    <rect x="32" y="254" width="520" height="18" rx="6" fill="#e5e2dd"/>
+    <rect x="32" y="254" width="38" height="18" rx="6" fill="#46606f"/>
+    <text x="82" y="268" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#46606f">~65K</text>
+  </svg>
+</figure>
       <table>
         <caption>The two models at a glance</caption>
         <thead>
@@ -207,43 +197,32 @@
       <p>Qwen was half-implemented: 7 files, 34 insertions, 30 deletions, still 338 tests. The fix was essentially the same unit correction, applied narrowly, without the broader changes. Once its first pass had completed, which had taken so much time, I did not bother compacting the session and following up with fixes for later bugs.</p>
 
                   <figure>
-        <svg viewBox="0 0 640 400" role="img" aria-label="Two robots in a race, an athletic one at the finish line and a slow one in the middle with a dashed ghost at the line" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="checker" width="14" height="14" patternUnits="userSpaceOnUse">
-                      <rect width="14" height="14" fill="#f0efeb"/>
-                      <rect width="7" height="7" fill="#2c2c2c"/>
-                      <rect x="7" y="7" width="7" height="7" fill="#2c2c2c"/>
-                    </pattern>
-                  </defs>
-                  <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
-                  <rect x="30" y="140" width="570" height="160" rx="12" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
-                  <line x1="30" y1="222" x2="600" y2="222" stroke="#2c2c2c" stroke-width="2" stroke-dasharray="10 10" opacity="0.35"/>
-                  <rect x="556" y="140" width="14" height="160" fill="url(#checker)" stroke="#2c2c2c" stroke-width="2.5"/>
-                  <line x1="430" y1="152" x2="468" y2="152" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="436" y1="170" x2="468" y2="170" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="442" y1="188" x2="468" y2="188" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-                  <line x1="530" y1="204" x2="552" y2="224" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
-                  <line x1="530" y1="204" x2="508" y2="224" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
-                  <line x1="524" y1="176" x2="506" y2="194" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/>
-                  <rect x="516" y="172" width="28" height="34" rx="8" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3" transform="rotate(-12 530 189)"/>
-                  <rect x="520" y="144" width="28" height="28" rx="6" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3" transform="rotate(-12 534 158)"/>
-                  <circle cx="541" cy="156" r="3" fill="#2c2c2c"/>
-                  <line x1="332" y1="288" x2="352" y2="300" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
-                  <line x1="332" y1="288" x2="316" y2="300" stroke="#2c2c2c" stroke-width="6" stroke-linecap="round"/>
-                  <line x1="332" y1="260" x2="324" y2="284" stroke="#2c2c2c" stroke-width="5" stroke-linecap="round"/>
-                  <rect x="318" y="254" width="28" height="36" rx="8" fill="#e4e2dc" stroke="#2c2c2c" stroke-width="3" transform="rotate(10 332 272)"/>
-                  <rect x="320" y="232" width="26" height="24" rx="6" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3" transform="rotate(10 333 244)"/>
-                  <circle cx="330" cy="242" r="3" fill="#2c2c2c"/>
-                  <line x1="362" y1="292" x2="505" y2="292" stroke="#46606f" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round" opacity="0.8"/>
-                  <rect x="512" y="232" width="22" height="20" rx="5" fill="none" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5"/>
-                  <rect x="514" y="254" width="24" height="28" rx="6" fill="none" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5"/>
-                  <line x1="526" y1="282" x2="540" y2="298" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
-                  <line x1="526" y1="282" x2="512" y2="298" stroke="#46606f" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
-                  <text x="530" y="330" font-family="monospace" font-size="17" font-weight="700" fill="#2c2c2c" text-anchor="middle">Inkling-2-Mini</text>
-                  <text x="335" y="330" font-family="monospace" font-size="17" font-weight="700" fill="#2c2c2c" text-anchor="middle">Qwen3.8-27B</text>
-                  <text x="330" y="358" font-family="monospace" font-size="13" fill="#46606f" text-anchor="middle">Qwen can still finish, given more time</text>
-                </svg>
-      </figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="Results: Inkling-2-Mini changed 16 files and passed 429 tests; Qwen3.8-27B changed 7 files and passed 338 tests">
+    <title>Same problem, same hardware, different outcomes</title>
+    <desc>Bar charts comparing files changed (Inkling 16 versus Qwen 7) and tests passing (Inkling 429 versus Qwen 338).</desc>
+    <rect x="0" y="0" width="640" height="250" fill="#f5f4f0"/>
+    <text x="168" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2c2c2c">FILES CHANGED</text>
+    <text x="472" y="42" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.5" fill="#2c2c2c">TESTS PASSING</text>
+    <text x="36" y="72" font-family="ui-monospace, monospace" font-size="10" fill="#555">Inkling-2-Mini</text>
+    <rect x="36" y="80" width="230" height="16" rx="6" fill="#e5e2dd"/>
+    <rect x="36" y="80" width="230" height="16" rx="6" fill="#5a7a6a"/>
+    <text x="278" y="93" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3c5a4b">16</text>
+    <text x="36" y="114" font-family="ui-monospace, monospace" font-size="10" fill="#555">Qwen3.8-27B</text>
+    <rect x="36" y="122" width="230" height="16" rx="6" fill="#e5e2dd"/>
+    <rect x="36" y="122" width="100" height="16" rx="6" fill="#46606f"/>
+    <text x="148" y="135" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#46606f">7</text>
+    <text x="348" y="72" font-family="ui-monospace, monospace" font-size="10" fill="#555">Inkling-2-Mini</text>
+    <rect x="348" y="80" width="230" height="16" rx="6" fill="#e5e2dd"/>
+    <rect x="348" y="80" width="230" height="16" rx="6" fill="#5a7a6a"/>
+    <text x="590" y="93" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#3c5a4b">429</text>
+    <text x="348" y="114" font-family="ui-monospace, monospace" font-size="10" fill="#555">Qwen3.8-27B</text>
+    <rect x="348" y="122" width="230" height="16" rx="6" fill="#e5e2dd"/>
+    <rect x="348" y="122" width="181" height="16" rx="6" fill="#46606f"/>
+    <text x="541" y="135" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#46606f">338</text>
+    <text x="320" y="170" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.5" fill="#999">SAME PROBLEM · SAME HARDWARE</text>
+    <text x="320" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#555">Inkling finished in one pass. We never saw Qwen finish.</text>
+  </svg>
+</figure>
 
       <p>So: would Qwen3.8 have produced quality output given more time? Honestly, we do not know. It is a strong hybrid model with a native 256K window and a documented path to 1M. Its first pass was narrow but real. But we never saw it finish, and I should not pretend otherwise.</p>
 
@@ -260,63 +239,56 @@
       <p>The part of this that is most worth repeating is not about the models at all. It is about the workflow, and it is the part that decides whether a local model is worth using:</p>
 
       <ul>
-        <li><strong>Run the model as an agent, not a chat interface.</strong> Kilo Code was the harness for every run here. The model reads files, runs tools, and edits code, and the harness is what makes that possible.</li>
-        <li><strong>Compact sessions proactively.</strong> Inkling ran a follow-up pass with compacted context. Qwen ran a first pass so long that I did not bother. Compaction is a habit, not a rescue.</li>
-        <li><strong>Always keep a working document for the agent to keep track of the work.</strong> The reverse-dcf project has an AGENTS.md that carries the project structure, the data sources, the key assumptions, the test suite, and how to run it. The agent can re-read that document instead of re-deriving the project from scratch.</li>
+        <li><strong>Keep a working document the agent can track the work in.</strong> The reverse-dcf project has an AGENTS.md that carries the project structure, the data sources, the key assumptions, the test suite, and how to run it. The agent can re-read that document instead of re-deriving the project from scratch.</li>
+        <li><strong>Compact proactively.</strong> Inkling ran a follow-up pass with compacted context. Qwen ran a first pass so long that I did not bother. Compaction is a habit, not a rescue.</li>
+        <li><strong>Use the harness, not just the model.</strong> Kilo Code was the harness for every run here: the model reads files, runs tools, and edits code. Agent-like tools auto-compact sessions if you do not, and that is a safety net, not a strategy.</li>
+        <li><strong>Leave headroom in the context.</strong> Fill the window to the brim and the agent has no room to read the files it needs or to act. Keep a buffer of free space, and compact before it runs out.</li>
       </ul>
 
             <figure>
-        <svg viewBox="0 0 640 400" role="img" aria-label="A robot head with a green brain inside, signal lines fanning out to a harness of tools, and a session process flow of track the session, compact the session and best output" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="640" height="400" fill="#f0efeb"/>
-          <line x1="135" y1="170" x2="135" y2="240" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-          <polygon points="135,248 128,237 142,237" fill="#46606f"/>
-          <line x1="210" y1="90" x2="438" y2="96" stroke="#46606f" stroke-width="2.5" opacity="0.6"/>
-          <line x1="210" y1="90" x2="438" y2="158" stroke="#46606f" stroke-width="2.5" opacity="0.6"/>
-          <line x1="210" y1="90" x2="438" y2="220" stroke="#46606f" stroke-width="2.5" opacity="0.6"/>
-          <text x="470" y="44" font-family="monospace" font-size="12" font-weight="700" fill="#46606f" letter-spacing="2" text-anchor="middle">HARNESS</text>
-          <rect x="395" y="56" width="150" height="196" rx="14" fill="none" stroke="#46606f" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.8"/>
-          <rect x="438" y="70" width="64" height="52" rx="8" fill="#2c2c2c" stroke="#2c2c2c" stroke-width="3"/>
-          <text x="470" y="103" font-family="monospace" font-size="20" font-weight="700" fill="#f0efeb" text-anchor="middle">&gt;_</text>
-          <rect x="438" y="132" width="64" height="52" rx="8" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
-          <path d="M502 132 L502 148 L486 132 Z" fill="#c9c7c1" stroke="#2c2c2c" stroke-width="2"/>
-          <line x1="450" y1="156" x2="478" y2="156" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-          <line x1="450" y1="168" x2="486" y2="168" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-          <rect x="438" y="194" width="64" height="52" rx="8" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
-          <circle cx="466" cy="208" r="9" fill="none" stroke="#46606f" stroke-width="4"/>
-          <line x1="473" y1="215" x2="484" y2="226" stroke="#46606f" stroke-width="4" stroke-linecap="round"/>
-          <line x1="185" y1="36" x2="185" y2="20" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="185" cy="15" r="5.5" fill="#b5764a" stroke="#2c2c2c" stroke-width="2.5"/>
-          <rect x="60" y="36" width="150" height="108" rx="20" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="4"/>
-          <rect x="88" y="60" width="94" height="58" rx="16" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="3"/>
-          <path d="M94 82 Q106 74 118 82 Q130 90 142 82 Q154 74 166 82" fill="none" stroke="#f0efeb" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M94 100 Q106 92 118 100 Q130 108 142 100 Q154 92 166 100" fill="none" stroke="#f0efeb" stroke-width="2.5" stroke-linecap="round"/>
-          <text x="135" y="162" font-family="monospace" font-size="16" font-weight="700" fill="#2c2c2c" text-anchor="middle">LLM</text>
-          <text x="430" y="256" font-family="monospace" font-size="12" font-weight="700" fill="#46606f" letter-spacing="2" text-anchor="middle">SESSION PROCESSES</text>
-          <rect x="40" y="262" width="170" height="72" rx="12" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
-          <rect x="56" y="282" width="22" height="28" rx="2" fill="#f0efeb" stroke="#2c2c2c" stroke-width="2.5"/>
-          <line x1="61" y1="292" x2="73" y2="292" stroke="#46606f" stroke-width="2" stroke-linecap="round"/>
-          <line x1="61" y1="300" x2="73" y2="300" stroke="#46606f" stroke-width="2" stroke-linecap="round"/>
-          <text x="92" y="294" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">Track the</text>
-          <text x="92" y="314" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">session</text>
-          <line x1="212" y1="298" x2="243" y2="298" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-          <polygon points="245,298 236,293 236,303" fill="#46606f"/>
-          <rect x="245" y="262" width="170" height="72" rx="12" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
-          <line x1="263" y1="290" x2="287" y2="290" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="263" y1="298" x2="287" y2="298" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="263" y1="306" x2="287" y2="306" stroke="#2c2c2c" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="275" y1="312" x2="275" y2="326" stroke="#b5764a" stroke-width="3" stroke-linecap="round"/>
-          <polygon points="275,329 270,322 280,322" fill="#b5764a"/>
-          <text x="302" y="294" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">Compact the</text>
-          <text x="302" y="314" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">session</text>
-          <line x1="417" y1="298" x2="468" y2="298" stroke="#46606f" stroke-width="3" stroke-linecap="round"/>
-          <polygon points="470,298 461,293 461,303" fill="#46606f"/>
-          <rect x="470" y="262" width="130" height="72" rx="12" fill="#f5f4f1" stroke="#2c2c2c" stroke-width="3"/>
-          <circle cx="492" cy="298" r="11" fill="#5a7a6a" stroke="#2c2c2c" stroke-width="2.5"/>
-          <path d="M486 298 L491 304 L499 291" fill="none" stroke="#f0efeb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="512" y="294" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">Best</text>
-          <text x="512" y="314" font-family="monospace" font-size="13" font-weight="700" fill="#2c2c2c">output</text>
-        </svg>
-      </figure>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" role="img" aria-label="Three habits for running local models as agents: track the work in a document, compact the context proactively, and leave headroom so the agent still has room to act">
+    <title>Track it, compact it, leave headroom</title>
+    <desc>A working document to track the work, a context window showing used space, a headroom buffer and free space with a compaction arrow, and a terminal that auto-compacts.</desc>
+    <defs><clipPath id="ctx-clip"><rect x="238" y="58" width="160" height="32" rx="8"/></clipPath></defs>
+    <rect x="0" y="0" width="640" height="235" fill="#f5f4f0"/>
+    <rect x="16" y="20" width="192" height="168" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+    <text x="112" y="40" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="2" fill="#8a8a8a" text-anchor="middle">WORKING DOC</text>
+    <rect x="48" y="52" width="104" height="106" rx="8" fill="#faf9f6" stroke="#2c2c2c" stroke-width="2.5"/>
+    <rect x="62" y="68" width="76" height="15" rx="3" fill="#2c2c2c"/>
+    <text x="100" y="79.5" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#f5f4f0" text-anchor="middle">AGENTS.md</text>
+    <rect x="62" y="92" width="76" height="6" rx="2" fill="#b9b5aa"/>
+    <rect x="62" y="106" width="76" height="6" rx="2" fill="#b9b5aa"/>
+    <rect x="62" y="120" width="58" height="6" rx="2" fill="#b9b5aa"/>
+    <rect x="62" y="134" width="36" height="6" rx="2" fill="#5a7a6a"/>
+    <text x="112" y="212" font-family="ui-monospace, monospace" font-size="13" fill="#46606f" text-anchor="middle">track the work</text>
+
+    <rect x="222" y="20" width="192" height="168" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+    <text x="318" y="40" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="2" fill="#8a8a8a" text-anchor="middle">CONTEXT WINDOW</text>
+    <rect x="238" y="58" width="160" height="32" rx="8" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="2.5"/>
+    <g clip-path="url(#ctx-clip)">
+      <rect x="238" y="58" width="88" height="32" fill="#5a7a6a"/>
+      <rect x="326" y="58" width="42" height="32" fill="#b5764a"/>
+    </g>
+    <text x="238" y="104" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#5a7a6a">used</text>
+    <text x="347" y="104" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#b5764a" text-anchor="middle">headroom</text>
+    <text x="398" y="104" font-family="ui-monospace, monospace" font-size="9.5" fill="#999" text-anchor="end">free</text>
+    <path d="M394 118 Q330 146 248 118" stroke="#8a4a42" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+    <path d="M258 111 L244 118 L258 125 Z" fill="#8a4a42"/>
+    <text x="330" y="152" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="1.5" fill="#8a4a42" text-anchor="middle">compact</text>
+    <text x="318" y="212" font-family="ui-monospace, monospace" font-size="12.5" fill="#46606f" text-anchor="middle">compact, leave headroom</text>
+
+    <rect x="428" y="20" width="192" height="168" rx="14" fill="#e9e7e1" stroke="#2c2c2c" stroke-width="3"/>
+    <text x="524" y="40" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing="2" fill="#8a8a8a" text-anchor="middle">AGENT HARNESS</text>
+    <rect x="452" y="54" width="144" height="80" rx="10" fill="#2c2c2c"/>
+    <circle cx="468" cy="70" r="3.5" fill="#8a4a42"/>
+    <circle cx="481" cy="70" r="3.5" fill="#b5764a"/>
+    <circle cx="494" cy="70" r="3.5" fill="#5a7a6a"/>
+    <text x="468" y="104" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#5a7a6a">&gt; compact</text>
+    <rect x="580" y="90" width="8" height="16" fill="#5a7a6a"/>
+    <text x="524" y="154" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#2c2c2c" text-anchor="middle">Kilo Code</text>
+    <text x="524" y="212" font-family="ui-monospace, monospace" font-size="12" fill="#46606f" text-anchor="middle">auto-compacts if you don't</text>
+  </svg>
+</figure>
 
       <div class="callout">
         <p>The honest bottom line is not that Inkling is better. It is that the kind of headroom each model has is shaped by its architecture, and that no architecture, however capable, fixes a broken tool by itself. The result is still open: we never saw Qwen finish, and neither branch's math has been checked by hand.</p>
