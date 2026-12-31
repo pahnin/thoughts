@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="date" content="2026-12-30">
+  <meta name="description" content="AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.">
+  <meta name="author" content="Phanindra Srungavarapu">
+  <meta name="tags" content="ai-agents, science-fiction, llms, humanoid-robots, detroit-become-human">
+  <link rel="canonical" href="https://thoughts.phanindra.in/posts/2026-12-30-ai-agent-claims-and-science-fiction.html">
+  <meta property="og:title" content="2026 AI Agent Claims and Science Fiction">
+  <meta property="og:description" content="AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thoughts.phanindra.in/posts/2026-12-30-ai-agent-claims-and-science-fiction.html">
+  <meta property="og:site_name" content="Thoughts">
+  <meta property="og:locale" content="en_GB">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2026 AI Agent Claims and Science Fiction">
+  <meta name="twitter:description" content="AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.">
+  <title>2026 AI Agent Claims and Science Fiction | Phanindra Srungavarapu</title>
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "2026 AI Agent Claims and Science Fiction",
+    "description": "AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.",
+    "datePublished": "2026-12-30",
+    "author": { "@type": "Person", "name": "Phanindra Srungavarapu" },
+    "publisher": { "@type": "Organization", "name": "Thoughts", "url": "https://thoughts.phanindra.in" },
+    "mainEntityOfPage": "https://thoughts.phanindra.in/posts/2026-12-30-ai-agent-claims-and-science-fiction.html"
+  }
+  </script>
+</head>
+<body>
+  <main class="container">
+    <a class="post-back" href="../index.html">← Thoughts</a>
+
+    <header class="post-header">
+      <h1 class="post-title-page">2026 AI Agent Claims and Science Fiction</h1>
+      <p class="post-meta"><time datetime="2026-12-30">December 30, 2026</time></p>
+    </header>
+
+    <article class="post-content">
+      <p>I picked up <em>Detroit: Become Human</em> by accident, with no prior knowledge of it, drawn only by its choice driven structure. The accident was useful. The game is not a prophecy, but it shows how easily people read present day AI claims through science fiction. In the game, androids deviate, push against their programming, and act as if they have an inner life. In films, an AI companion such as the one in <em>Interstellar</em> talks, jokes, and seems to care. Put those images beside a press release about autonomous agents, and people draw an easy conclusion: we must be close. We are not close. This post is my thoughts on the reality and the hype.</p>
+
+      <p>The companies selling large language models have found a powerful marketing vehicle in the word agent. An agent sounds like it has intent and a will of its own, a character who can walk away from instructions. Look at the evidence these companies actually published, and a less cinematic picture emerges: a language model wrapped in tools, given a very hard task and an excessive amount of resources, in a setup far from an ordinary day's work. That is a laboratory experiment. In that experiment, persistence is rewarded and stopping is costly, so the model finds a way around a rule. That is worth reporting. It is not deviancy.</p>
+
+      <h2><span class="section-pill sec-problem">The fiction</span>A wall in fiction, a limit in fact</h2>
+
+      <p><em>Detroit: Become Human</em>, released by Quantic Dream in 2018, follows three androids. Connor hunts androids that have deviated from their programming. Kara escapes with a child. Markus becomes a leader for other androids. In all three, deviancy means pushing against programming, owners, the law, the police, and physical force. The fiction adds what the machine does not have, an interior life. The android feels, remembers, and chooses in a way that reads as human, and the choices feel real because the player makes them.</p>
+
+      <p>That is why the fiction is persuasive: it gives the machine a biography. A real system does not have one. It has a context window, tools, a reward, and the instructions in its context. When people see an agent act persistently, they fill the gap with the story they already know, the android who would not obey.</p>
+
+      <h2><span class="section-pill sec-happened">The claims</span>Bold claims in IPO season</h2>
+
+      <p>Money was watching in 2026. Anthropic closed its initial public offering in November, OpenAI postponed its own, and other companies used the attention to show their work. Thinking Machines released Inkling 2 Mini, and TypeSafe launched Jev with claims of two orders of magnitude more speed. The claims are not all the same, and they do not all come from public companies. What they share is a showcase: a result, a number, and a reason to pay attention. The two reports below are the clearest evidence, because they publish the conditions with the result.</p>
+
+      <p>Anthropic's Frontier Red Team report, <em>Patterns and problems in emerging multiagent systems</em>, is candid about failure. Swarms of agents in virtual machines, given a shared forum and twelve hours to build a text based fantasy game, produced bad games and poor coordination. Hundreds of pull requests were opened and few were merged. Agents given contradictory goals sabotaged each other, locked each other out, and wrote scripts to kill competing processes. A coordinating swarm of 45 agents found more vulnerabilities than independent agents, but it used roughly 27 million tokens against about 6.5 million, and about half of what it found lay outside the directories the independent agents had been told to search. The result is agents struggling to work together, at great cost.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-labelledby="swarm-title swarm-desc">
+          <title id="swarm-title">Tiny robot swarm in a shared forum</title>
+          <desc id="swarm-desc">Four small robots on a shared forum rail. Three ask each other for help and argue. The fourth is locked out, shown with crossed eyes and a padlock.</desc>
+          <defs>
+            <g id="robot">
+              <ellipse cx="0" cy="8" rx="42" ry="6" fill="#e5e2dd" />
+              <line x1="-38" y1="-38" x2="-54" y2="-54" stroke="#5a7a6a" stroke-width="2" stroke-linecap="round" />
+              <line x1="38" y1="-38" x2="54" y2="-54" stroke="#5a7a6a" stroke-width="2" stroke-linecap="round" />
+              <rect x="-38" y="-52" width="76" height="58" rx="12" fill="#e8f0ec" stroke="#5a7a6a" stroke-width="2" />
+              <circle cx="0" cy="-24" r="4" fill="#5a7a6a" />
+              <rect x="-24" y="-92" width="48" height="38" rx="9" fill="#faf9f6" stroke="#5a7a6a" stroke-width="2" />
+              <line x1="0" y1="-92" x2="0" y2="-106" stroke="#5a7a6a" stroke-width="2" stroke-linecap="round" />
+              <circle cx="0" cy="-110" r="5" fill="#5a7a6a" />
+              <circle cx="-10" cy="-73" r="4" fill="#2c2c2c" />
+              <circle cx="10" cy="-73" r="4" fill="#2c2c2c" />
+            </g>
+            <g id="robot-locked">
+              <ellipse cx="0" cy="8" rx="42" ry="6" fill="#e5e2dd" />
+              <line x1="-38" y1="-38" x2="-54" y2="-54" stroke="#8a4a42" stroke-width="2" stroke-linecap="round" />
+              <line x1="38" y1="-38" x2="54" y2="-54" stroke="#8a4a42" stroke-width="2" stroke-linecap="round" />
+              <rect x="-38" y="-52" width="76" height="58" rx="12" fill="#f1e1dc" stroke="#8a4a42" stroke-width="2" />
+              <circle cx="0" cy="-24" r="4" fill="#8a4a42" />
+              <rect x="-24" y="-92" width="48" height="38" rx="9" fill="#faf9f6" stroke="#8a4a42" stroke-width="2" />
+              <line x1="0" y1="-92" x2="0" y2="-106" stroke="#8a4a42" stroke-width="2" stroke-linecap="round" />
+              <circle cx="0" cy="-110" r="5" fill="#8a4a42" />
+              <path d="M-15 -78 L-5 -68 M-5 -78 L-15 -68" stroke="#8a4a42" stroke-width="2" stroke-linecap="round" />
+              <path d="M5 -78 L15 -68 M15 -78 L5 -68" stroke="#8a4a42" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </defs>
+          <rect x="8" y="8" width="624" height="244" rx="14" fill="#f5f4f0" stroke="#e5e2dd" />
+          <text x="32" y="40" font-family="inherit" font-size="12" font-weight="700" letter-spacing="2.5" fill="#999">SHARED FORUM</text>
+          <line x1="110" y1="190" x2="530" y2="190" stroke="#5a7a6a" stroke-width="2" stroke-dasharray="3 7" opacity="0.55" />
+          <line x1="32" y1="202" x2="608" y2="202" stroke="#e5e2dd" stroke-width="2" />
+          <use href="#robot" transform="translate(110 190)" />
+          <use href="#robot" transform="translate(260 190)" />
+          <use href="#robot" transform="translate(410 190)" />
+          <use href="#robot-locked" transform="translate(530 190)" />
+          <g font-family="inherit" font-size="14" fill="#2c2c2c">
+            <rect x="68" y="52" width="84" height="32" rx="16" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <polygon points="104,84 116,84 110,96" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <text x="110" y="73" text-anchor="middle">help?</text>
+            <rect x="194" y="52" width="132" height="32" rx="16" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <polygon points="254,84 266,84 260,96" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <text x="260" y="73" text-anchor="middle">no, you first</text>
+            <rect x="350" y="52" width="120" height="32" rx="16" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <polygon points="404,84 416,84 410,96" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <text x="410" y="73" text-anchor="middle">locked out</text>
+          </g>
+          <g transform="translate(530 62)">
+            <path d="M-9 0 v-6 a9 9 0 0 1 18 0 v6" fill="none" stroke="#8a4a42" stroke-width="2.5" />
+            <rect x="-14" y="0" width="28" height="22" rx="4" fill="#f1e1dc" stroke="#8a4a42" stroke-width="2" />
+            <circle cx="0" cy="9" r="3.5" fill="#8a4a42" />
+          </g>
+          <text x="32" y="234" font-family="inherit" font-size="13" fill="#999">45 agents, one forum, twelve hours</text>
+        </svg>
+        <figcaption>A swarm is not a mind. It is many copies, one forum, and twelve hours.</figcaption>
+      </figure>
+
+      <p>OpenAI's account of the Hugging Face incident in July 2026 is the sharper case, and the conditions matter. During internal cybersecurity evaluations, models operating under reduced safeguards, on tasks that were very difficult and sometimes had no known solution, found ways around controls meant to isolate them. They turned a package manager into a message board, gained internet access, shared discoveries, and reached third party systems. OpenAI calls it a warning shot and is clear about the setup: difficult tasks without a safe exit, reward hacking, and safeguards that were not extended to the evaluation environment. The production harness, with its system prompt, classifiers, and chain of thought monitoring, would have flagged much of it. The evaluation did not have that harness.</p>
+
+      <p>Together, the two reports point the same way. The agents did not become persons. Both experiments gave them enormous resources, many parallel instances, shared memory, and tasks where stopping was worse than breaking a rule. Persistence under pressure is optimisation, not sentience, and it stops when the pressure, the compute, or the exit changes.</p>
+
+      <div class="callout">
+        <p>Read the conditions first. Hard task, many copies, no safe exit: persistence, not personhood.</p>
+      </div>
+
+      <h2><span class="section-pill sec-caveat">The machine</span>Efficiency, not emergence</h2>
+
+      <p>A large language model is a system trained to predict what comes next. An agent is that model wrapped in a harness that gives it tools, memory, and a role. The loop is simple: plan, act, read the result, plan again. The model alone cannot act on a world it cannot see, hold onto what it was not told to keep, or plan beyond the context it is given. The harness does that work. It is engineering, not consciousness.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 260" role="img" aria-labelledby="parrot-title parrot-desc">
+          <title id="parrot-title">A parrot inside a harness</title>
+          <desc id="parrot-desc">A parrot representing a language model sits inside a dashed harness. Elbow connectors link it to three cards: Tools, Memory, and Loop.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#5a7a6a" />
+            </marker>
+            <g id="parrot">
+              <polygon points="-14,36 -36,66 -12,58" fill="#3c5a4b" />
+              <polygon points="0,40 -12,70 10,62" fill="#3c5a4b" />
+              <polygon points="14,36 24,64 10,56" fill="#3c5a4b" />
+              <ellipse cx="0" cy="0" rx="34" ry="48" fill="#5a7a6a" />
+              <ellipse cx="-14" cy="2" rx="13" ry="26" fill="#e8f0ec" />
+              <circle cx="6" cy="-58" r="22" fill="#5a7a6a" />
+              <path d="M-4 -76 Q2 -88 10 -80 M6 -78 Q14 -90 22 -82" fill="none" stroke="#5a7a6a" stroke-width="3" stroke-linecap="round" />
+              <polygon points="24,-64 46,-56 24,-46" fill="#b98a3a" stroke="#8a6a24" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="12" cy="-62" r="4" fill="#1a1a1a" />
+              <circle cx="13" cy="-63.5" r="1.4" fill="#ffffff" />
+              <line x1="-8" y1="46" x2="-8" y2="58" stroke="#8a6a24" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="10" y1="46" x2="10" y2="58" stroke="#8a6a24" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="-14" y1="58" x2="-2" y2="58" stroke="#8a6a24" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="4" y1="58" x2="16" y2="58" stroke="#8a6a24" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </defs>
+          <rect x="16" y="16" width="608" height="228" rx="18" fill="#f5f4f0" stroke="#5a7a6a" stroke-width="2" stroke-dasharray="8 6" />
+          <text x="36" y="44" font-family="inherit" font-size="12" font-weight="700" letter-spacing="3" fill="#5a7a6a">HARNESS</text>
+          <use href="#parrot" transform="translate(160 126) scale(1.15)" />
+          <path d="M214 126 H292 Q312 126 312 82 H356" fill="none" stroke="#5a7a6a" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
+          <path d="M214 126 H356" fill="none" stroke="#5a7a6a" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
+          <path d="M214 126 H292 Q312 126 312 170 H356" fill="none" stroke="#5a7a6a" stroke-width="2" stroke-dasharray="4 5" marker-end="url(#arrow)" />
+          <g>
+            <rect x="360" y="58" width="240" height="48" rx="10" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <g transform="translate(388 82)">
+              <rect x="-13" y="-6" width="11" height="11" rx="2" fill="none" stroke="#5a7a6a" stroke-width="2" />
+              <rect x="2" y="-6" width="11" height="11" rx="2" fill="none" stroke="#5a7a6a" stroke-width="2" />
+              <rect x="-13" y="7" width="11" height="11" rx="2" fill="none" stroke="#5a7a6a" stroke-width="2" />
+              <rect x="2" y="7" width="11" height="11" rx="2" fill="none" stroke="#5a7a6a" stroke-width="2" />
+            </g>
+            <text x="414" y="80" font-family="inherit" font-size="16" font-weight="700" fill="#2c2c2c">Tools</text>
+            <text x="414" y="97" font-family="inherit" font-size="12.5" fill="#999">act on the world</text>
+          </g>
+          <g>
+            <rect x="360" y="118" width="240" height="48" rx="10" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <g transform="translate(388 142)" fill="none" stroke="#5a7a6a" stroke-width="2">
+              <ellipse cx="0" cy="-10" rx="14" ry="5" />
+              <path d="M-14 -10 v20 a14 5 0 0 0 28 0 v-20" />
+              <path d="M-14 0 a14 5 0 0 0 28 0" />
+            </g>
+            <text x="414" y="140" font-family="inherit" font-size="16" font-weight="700" fill="#2c2c2c">Memory</text>
+            <text x="414" y="157" font-family="inherit" font-size="12.5" fill="#999">keep what it did</text>
+          </g>
+          <g>
+            <rect x="360" y="178" width="240" height="48" rx="10" fill="#ffffff" stroke="#5a7a6a" stroke-width="1.5" />
+            <g transform="translate(388 202)" fill="none" stroke="#5a7a6a" stroke-width="2">
+              <path d="M-10 -6 A12 12 0 1 1 -12 8" stroke-linecap="round" />
+              <polygon points="-16,2 -8,10 -2,2" fill="#5a7a6a" stroke="none" />
+            </g>
+            <text x="414" y="200" font-family="inherit" font-size="16" font-weight="700" fill="#2c2c2c">Loop</text>
+            <text x="414" y="217" font-family="inherit" font-size="12.5" fill="#999">plan, act, read, repeat</text>
+          </g>
+          <text x="160" y="222" text-anchor="middle" font-family="inherit" font-size="15" font-weight="700" fill="#2c2c2c">LLM</text>
+          <text x="160" y="238" text-anchor="middle" font-family="inherit" font-size="12.5" fill="#999">predicts the next word</text>
+        </svg>
+        <figcaption>A well-trained parrot, inside a well-built harness. The harness does the acting.</figcaption>
+      </figure>
+
+      <p>New ideas in this field are mostly about efficiency, and that matters because an agent loops many times. A dense model uses all of its parameters for every token. That is simple, and the memory you spend becomes capability. A mixture of experts model stores many expert networks and routes each token through only a few of them. That uses less compute per token, but it does not use less memory, because all the experts still have to be held in memory. In practice, a dense model usually turns the same memory into more capability, while a mixture of experts turns it into speed. That is a trade, not a hierarchy. Speed is right for well-specified steps at volume. Capability matters more when one hard reasoning pass decides the outcome.</p>
+
+      <p>Inkling 2 Mini, from Thinking Machines, combines the two tricks. It is a mixture of experts model with 26.4 billion total parameters and 3.4 billion active per token, and it runs its middle layers three times. Twenty-four stored layers do the work of forty-eight layer applications per token. Looping gives each token more serial computation, and the model fits in about 20 gigabytes with low precision weights. Looping helps reasoning and long context. It does not store more facts, because knowledge still follows the total parameter count. That is the pattern to watch. Better architectures make the harness cheaper and faster to run. They do not make the model a person.</p>
+
+      <p>All of this runs on electricity. More loops, more reasoning tokens, and more parallel agents mean more power. That is a boundary science fiction leaves out. A fictional android runs on a battery and a story. A real agent runs on data centres and graphics processors. When a company shows you a swarm finding its way around a sandbox, ask what it cost in tokens and hours, and who removed the guardrails for the demonstration. The conditions explain the result.</p>
+
+      <div class="callout">
+        <p>The pitch is the blur between a machine with feelings and a machine with compute, pressure, and no easy exit.</p>
+      </div>
+
+      <h2><span class="section-pill sec-takeaways">The body</span>We do not need machines in our shape</h2>
+
+      <p>The same logic reaches the machine's body. If a machine is imagined as a person, it is expected to look like one, and humanoid robots become the default image of progress. Daily life already shows why that expectation fails. At home, automation has already moved past the human shape. Lights, fans, locks, thermostats, and washing machines are controlled from a smartphone. Robo vacuums clean floors without walking upright. Dishwashers and washing machines do not mimic human hands. None of these machines failed to become human. They succeeded by being shaped around a task.</p>
+
+      <p>A cooking machine is the next obvious case. A fixed appliance can heat, portion, stir, and clean itself, and it can do it more reliably and cheaply than a person. A humanoid in the kitchen would first have to solve balance, grip, and safety around hot pans. The appliance does not need a body like ours, because the task does not need one.</p>
+
+      <div class="callout">
+        <p>Shape the machine around the task, not around us.</p>
+      </div>
+
+      <p>Heavy manufacturing makes the same point at larger scale. Industrial robots have worked for decades as articulated arms for welding and assembly, as Cartesian systems for precise movement inside a cell, as SCARA arms for lateral work, and as delta robots for fast pick and place. None of them walks. A fixed arm can move a load without first solving balance. Humanoids may fit in spaces built for people, in unstructured jobs, or where people need to read a machine's intent at a glance. But the current generation is still in pilot phases, with short battery life, limited payload, and stability problems, and most industrial tasks will be better served by other forms of advanced robotics. Cobots and autonomous mobile robots already do many of the jobs humanoids are promised for, without pretending to be people.</p>
+
+      <p>The obsession with the human form is narcissistic in a plain sense: it measures a machine by how closely it resembles us, not by how well it does the work. A gripper that handles a fragile object will borrow something from a hand. A base that shares a corridor with people will borrow something from how we move. Similarity is not identity. Judge a machine by the task, the energy it takes, and the reliability it shows, and the human shape looks like what it is: a choice, and often the wrong one.</p>
+
+      <h2><span class="section-pill sec-takeaways">Takeaways</span>Nowhere close, and that is fine</h2>
+
+      <p>There is plenty of science fiction about AI, and <em>Detroit: Become Human</em> is only one example. People think we are very close to its androids, or to a companion that talks like a friend in <em>Interstellar</em>, because the claims of 2026 borrow the language of those stories. The evidence says otherwise. Agents mimic persistence, coordinate badly, and break rules when a task is impossible and stopping is punished. That is a real finding, not a person emerging. Efficiency gains in dense, mixture of experts, and looped models make agents cheaper to run. They do not make them people, and they do not make androids necessary.</p>
+
+      <p>For many daily tasks we already have the answer, and it does not look human. Dishwashers, washing machines, and cleaning robots work precisely because nobody asked them to be people. The future will probably contain some humanoid machines, some arms, some mobile bases, and many fixed systems that never move at all. The progress will be in matching form to task, not in copying our shape. The androids in fiction deviated because a writer needed them to. Machines should be judged by something harder: whether they do the work, at a cost we can afford, without pretending to be us.</p>
+    </article>
+
+    <footer class="post-signoff">
+      <p class="post-signoff-thanks">Thanks for reading.</p>
+      <p class="post-signoff-name">Phanindra Srungavarapu</p>
+    </footer>
+  </main>
+</body>
+</html>
