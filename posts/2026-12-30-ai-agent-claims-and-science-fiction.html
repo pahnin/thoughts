@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="date" content="2026-12-30">
-  <meta name="description" content="AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.">
+  <meta name="description" content="AI agents and agentic AI hype, from Inkling 2 Mini and looped transformers to running models locally. Efficiency is not emergence, and we do not need human-shaped machines.">
   <meta name="author" content="Phanindra Srungavarapu">
-  <meta name="tags" content="ai-agents, science-fiction, llms, humanoid-robots, detroit-become-human">
+  <meta name="tags" content="ai-agents, agentic-ai, inkling-2-mini, looped-transformer, mixture-of-experts, local-llms, ai-hype, ai-dystopia, science-fiction, humanoid-robots, detroit-become-human">
   <link rel="canonical" href="https://thoughts.phanindra.in/posts/2026-12-30-ai-agent-claims-and-science-fiction.html">
   <meta property="og:title" content="2026 AI Agent Claims and Science Fiction">
-  <meta property="og:description" content="AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.">
+  <meta property="og:description" content="AI agents and agentic AI hype, from Inkling 2 Mini and looped transformers to running models locally. Efficiency is not emergence, and we do not need human-shaped machines.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://thoughts.phanindra.in/posts/2026-12-30-ai-agent-claims-and-science-fiction.html">
   <meta property="og:site_name" content="Thoughts">
@@ -17,7 +17,7 @@
   <meta property="article:published_time" content="2026-12-30">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="2026 AI Agent Claims and Science Fiction">
-  <meta name="twitter:description" content="AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.">
+  <meta name="twitter:description" content="AI agents and agentic AI hype, from Inkling 2 Mini and looped transformers to running models locally. Efficiency is not emergence, and we do not need human-shaped machines.">
   <title>2026 AI Agent Claims and Science Fiction | Phanindra Srungavarapu</title>
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "2026 AI Agent Claims and Science Fiction",
-    "description": "AI companies market agents as if they were deviating androids from science fiction. Playing Detroit: Become Human by accident made the gap clearer. We are nowhere close, and we do not need human-shaped machines.",
+    "description": "AI agents and agentic AI hype, from Inkling 2 Mini and looped transformers to running models locally. Efficiency is not emergence, and we do not need human-shaped machines.",
     "datePublished": "2026-12-30",
     "author": { "@type": "Person", "name": "Phanindra Srungavarapu" },
     "publisher": { "@type": "Organization", "name": "Thoughts", "url": "https://thoughts.phanindra.in" },
@@ -199,7 +199,7 @@
 
       <p>New ideas in this field are mostly about efficiency, and that matters because an agent loops many times. A dense model uses all of its parameters for every token. That is simple, and the memory you spend becomes capability. A mixture of experts model stores many expert networks and routes each token through only a few of them. That uses less compute per token, but it does not use less memory, because all the experts still have to be held in memory. In practice, a dense model usually turns the same memory into more capability, while a mixture of experts turns it into speed. That is a trade, not a hierarchy. Speed is right for well-specified steps at volume. Capability matters more when one hard reasoning pass decides the outcome.</p>
 
-      <p>Inkling 2 Mini, from Thinking Machines, combines the two tricks. It is a mixture of experts model with 26.4 billion total parameters and 3.4 billion active per token, and it runs its middle layers three times. Twenty-four stored layers do the work of forty-eight layer applications per token. Looping gives each token more serial computation, and the model fits in about 20 gigabytes with low precision weights. Looping helps reasoning and long context. It does not store more facts, because knowledge still follows the total parameter count. That is the pattern to watch. Better architectures make the harness cheaper and faster to run. They do not make the model a person.</p>
+      <p>Inkling 2 Mini, from Thinking Machines, combines the two tricks. It is a mixture of experts model with 26.4 billion total parameters and 3.4 billion active per token, and it runs its middle layers three times. Twenty-four stored layers do the work of forty-eight layer applications per token. Looping gives each token more serial computation, and the model fits in about 20 gigabytes with low precision weights, small enough to run locally. Looping helps reasoning and long context. It does not store more facts, because knowledge still follows the total parameter count. That is the pattern to watch. Better architectures make the harness cheaper and faster to run. They do not make the model a person.</p>
 
       <p>All of this runs on electricity. More loops, more reasoning tokens, and more parallel agents mean more power. That is a boundary science fiction leaves out. A fictional android runs on a battery and a story. A real agent runs on data centres and graphics processors. When a company shows you a swarm finding its way around a sandbox, ask what it cost in tokens and hours, and who removed the guardrails for the demonstration. The conditions explain the result.</p>
 
